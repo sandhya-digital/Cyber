@@ -9,8 +9,7 @@ const LEGACY_SRC_IMAGES = [
 
 /**
  * Resolves static public/ and legacy /src/assets/ paths so all images and icons
- * load reliably under both Vite dev ('/') and GitHub Pages ('/Cyber/'),
- * while remaining safe to import inside Node.js (server.ts via tsx).
+ * load reliably from the custom domain root ('/'), dev server ('/'), and Node.js (server.ts via tsx).
  */
 export function resolveAssetPath(assetPath?: string | null): string {
   if (!assetPath) return '';
@@ -33,11 +32,9 @@ export function resolveAssetPath(assetPath?: string | null): string {
     }
   }
 
-  if (normalizedBase !== '/' && trimmed.startsWith(normalizedBase)) {
-    return trimmed;
-  }
+  // Strip any leading './' or '/' so paths stay cleanly anchored to normalizedBase
+  const relativePath = trimmed.replace(/^\.\//, '').replace(/^\/+/, '');
 
-  const relativePath = trimmed.replace(/^\/+/, '');
   return `${normalizedBase}${relativePath}`;
 }
 

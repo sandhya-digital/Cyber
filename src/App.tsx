@@ -85,11 +85,12 @@ function resolveTabFromLocation(): string {
 
   const base = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
   let pathname = window.location.pathname || '/';
-  if (base && pathname.startsWith(base)) {
+  if (base && base.startsWith('/') && pathname.startsWith(base)) {
     pathname = pathname.slice(base.length);
   }
-  const pathTab = pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
-  if (pathTab && VALID_TABS.has(pathTab)) return pathTab;
+  const segments = pathname.replace(/^\/+|\/+$/g, '').split('/').filter(Boolean);
+  const lastSegment = (segments[segments.length - 1] || '').toLowerCase();
+  if (lastSegment && VALID_TABS.has(lastSegment)) return lastSegment;
 
   return 'home';
 }

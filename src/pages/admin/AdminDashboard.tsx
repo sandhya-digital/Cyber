@@ -2865,7 +2865,7 @@ export const AdminDashboard: React.FC = () => {
                   {siteTitle}
                 </div>
                 <div className="text-emerald-700 dark:text-emerald-400 text-[10px] font-mono">
-                  https://sandhyaenterprises.in
+                  https://cyber.mysandhya.in/
                 </div>
                 <p className="text-slate-600 dark:text-slate-400 line-clamp-2 text-[11px]">
                   {metaDesc}

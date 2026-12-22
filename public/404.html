@@ -6,16 +6,12 @@
     <title>Sandhya Enterprises — Redirecting</title>
     <script>
       (function () {
-        var base = '/Cyber/';
         var pathname = window.location.pathname || '/';
-        var route = pathname.indexOf(base) === 0
-          ? pathname.slice(base.length)
-          : pathname.replace(/^\/+/, '');
-        route = route.replace(/^\/+|\/+$/g, '');
+        var route = pathname.replace(/^\/+|\/+$/g, '');
         var search = window.location.search || '';
         var hash = window.location.hash || '';
         var targetHash = hash || (route ? '#/' + route : '');
-        window.location.replace(window.location.origin + base + search + targetHash);
+        window.location.replace(window.location.origin + '/' + search + targetHash);
       })();
     </script>
   </head>
